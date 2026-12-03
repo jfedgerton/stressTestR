@@ -2,6 +2,9 @@ name: R package checks
 on:
   push:
   pull_request:
+concurrency:
+  group: r-check-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -24,6 +27,7 @@ jobs:
           extra-packages: any::rcmdcheck
           needs: check
       - name: Install package including tests for real PSOCK workers
+        shell: bash
         run: R CMD INSTALL --install-tests .
       - name: Run installed package regression tests
         shell: Rscript {0}

@@ -17,3 +17,6 @@ Initial GitHub-only release under MIT license.
   regression tests and a three-platform R check workflow.
 - Kept inverse reconstruction, identified causal adjustments and continuous
   optimization explicitly outside the implemented release scope.
+
+- Fixed the Windows CI install step to use bash, avoiding the PowerShell `R`
+  history alias. Added cancellation of superseded workflow runs.
