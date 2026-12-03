@@ -1,0 +1,18 @@
+Package: stressTestR
+Title: Reproducible Computational Stress Tests for Empirical Findings
+Version: 0.1.0
+Authors@R: person("Jared F", "Edgerton", email = "jared.edgerton@gmail.com", role = c("aut", "cre"))
+Description: Runs reproducible parameter sweeps over user-defined estimators and
+    tabular or network perturbations. Includes measurement, selection, timing,
+    omitted-variable scenarios, joint biases, robustness summaries and discrete
+    tipping points. Simulation results describe assumptions and do not establish
+    causal identification or reconstruct latent truth.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: stats, graphics, parallel, utils
+Suggests: testthat (>= 3.0.0), igraph, fixest
+Config/testthat/edition: 3
+URL: https://github.com/jfedgerton/stressTestR
+BugReports: https://github.com/jfedgerton/stressTestR/issues
+Config/roxygen2/version: 8.1.1

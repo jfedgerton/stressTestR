@@ -1,0 +1,11 @@
+^\.git$
+^\.github$
+^\.gitignore$
+^AGENTS\.md$
+^CLAUDE\.md$
+^ROADMAP\.md$
+^METHODS\.md$
+^CHANGELOG\.md$
+^LICENSE\.md$
+^README\.md$
+^.*\.Rproj$

@@ -1,0 +1,30 @@
+test_that("network boundary perturbations preserve names and recompute statistics", {
+  skip_if_not_installed("igraph")
+  g <- igraph::make_ring(8)
+  g <- igraph::set_vertex_attr(g, "name", value = letters[1:8])
+  expect_equal(igraph::ecount(network_perturb(g, "drop_edges", 1)), 0)
+  expect_equal(igraph::vcount(network_perturb(g, "drop_nodes", 1)), 0)
+  full <- network_perturb(g, "add_edges", 1)
+  expect_equal(igraph::ecount(full), choose(8, 2))
+  expect_identical(igraph::V(full)$name, letters[1:8])
+  dg <- igraph::make_ring(4, directed = TRUE)
+  expect_equal(igraph::ecount(network_perturb(dg, "add_edges", 1)), 12)
+  w <- network_perturb(g, "weights", shift = 2)
+  expect_equal(igraph::E(w)$weight, rep(3, 8))
+  rw <- network_perturb(g, "rewire", 1)
+  expect_equal(igraph::degree(rw), igraph::degree(g))
+  s <- stress_test(g, parameter_grid(rate = c(0, 1)),
+    network_estimator(igraph::edge_density),
+    function(g, p) network_perturb(g, "drop_edges", p$rate), replications = 2, workers = 2)
+  expect_equal(s$results$estimate, c(rep(8 / 28, 2), 0, 0))
+})
+
+test_that("structured deletion and interference use specified dependence", {
+  skip_if_not_installed("igraph")
+  g <- igraph::make_ring(4)
+  z <- network_perturb(g, "drop_nodes", rate = 1, scores = c(0, 0, 1, 1))
+  expect_equal(igraph::vcount(z), 2)
+  d <- data.frame(x = c(0, 2, 0, 2), y = 0)
+  expect_equal(network_spillover(d, g, "x", "y", 2)$y, c(4, 0, 4, 0))
+  expect_error(network_perturb(g, scores = c(1, 2)), "scores")
+})
