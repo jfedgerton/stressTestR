@@ -8,11 +8,17 @@ test_that("H1 global callbacks load packages and explicitly exported objects on 
     assign("global_perturb", function(d, p) measurement_error(d, "x", sd = .2,
       noise = function(n) structured_noise(n, correlation)), .GlobalEnv)
     assign("global_estimator", function(d) mean(d$x), .GlobalEnv)
+    for (nm in c("global_perturb", "global_estimator")) {
+      f <- get(nm, .GlobalEnv); environment(f) <- .GlobalEnv; assign(nm, f, .GlobalEnv)
+    }
     a <- stress_test(data.frame(x = 1:4), estimator = global_estimator,
       perturb = global_perturb, workers = 2, replications = 4,
       export = "correlation", packages = "igraph")
     assign("graph_statistic", function(g) mean(degree(g)), .GlobalEnv)
     assign("graph_perturb", function(g, p) network_perturb(g, "drop_edges", rate = p$loss), .GlobalEnv)
+    for (nm in c("graph_statistic", "graph_perturb")) {
+      f <- get(nm, .GlobalEnv); environment(f) <- .GlobalEnv; assign(nm, f, .GlobalEnv)
+    }
     b <- stress_test(make_ring(6), parameter_grid(loss = c(0, 1)), graph_statistic,
       graph_perturb, workers = 2, replications = 2, packages = "igraph")
     list(a = a$results$.error, b = b$results$estimate)
@@ -36,11 +42,10 @@ test_that("H2 summary names cannot collide with grid parameters", {
   s <- stress_test(1, parameter_grid(level = c(10, 20)), identity, replications = 2)
   # Grid is authoritative even if result parameter copies are changed.
   s$results$level <- c(0, 0, 0, 0)
-  seen <- NULL
-  testthat::local_mocked_bindings(plot.default = function(x, y, ...) { seen <<- x },
-    abline = function(...) NULL, .package = "graphics")
+  path <- tempfile(fileext = ".pdf"); grDevices::pdf(path)
+  on.exit({ grDevices::dev.off(); unlink(path) })
   plot(s, "level")
-  expect_equal(seen, c(10, 20))
+  expect_equal(graphics::par("usr")[1:2], c(9.6, 20.4))
 })
 
 test_that("M1 separates significance from retaining the baseline direction", {

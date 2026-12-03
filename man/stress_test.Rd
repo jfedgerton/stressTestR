@@ -13,7 +13,9 @@ stress_test(
   seed = 123L,
   workers = 1L,
   baseline = NULL,
-  assumptions = character()
+  assumptions = character(),
+  export = character(),
+  packages = character()
 )
 }
 \arguments{
@@ -34,10 +36,17 @@ conf.low, conf.high. Model objects require an extraction callback.}
 \item{workers}{Positive number of local PSOCK workers. Use explicit scheduler
 allocations on HPC; this function does not submit jobs.}
 
-\item{baseline}{Optional finite reference estimate; otherwise estimator(data)
-runs once in its own independent RNG stream.}
+\item{baseline}{Optional reference estimate or full estimator record; otherwise
+estimator(data) runs once in its own independent RNG stream. The scalar
+reference is stored in baseline and its complete record in baseline_record.}
 
 \item{assumptions}{Character description of user-specified assumptions.}
+
+\item{export}{Character names of objects to copy from the calling environment
+to each PSOCK worker with clusterExport. Dependencies are not auto-discovered.}
+
+\item{packages}{Character package names to attach on each PSOCK worker.
+stressTestR is always attached; packages must already be installed.}
 }
 \value{
 A stress_result containing results, grid, baseline, task streams,
@@ -51,8 +60,8 @@ is restored. Errors are recorded rather than silently discarded.
 }
 \examples{
 d <- data.frame(x = 1:20, y = 2 * (1:20) + sin(1:20))
-s <- stress_test(d, parameter_grid(sd = c(0, 1)),
+s <- stress_test(d, parameter_grid(error_sd = c(0, 1)),
   lm_estimator(y ~ x, "x"),
-  function(d, p) measurement_error(d, "x", sd = p$sd), replications = 2)
+  function(d, p) measurement_error(d, "x", sd = p$error_sd), replications = 2)
 summary(s)
 }

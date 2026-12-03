@@ -4,12 +4,13 @@
 
 - Cartesian sweeps; custom estimator and perturbation callbacks; seed 123;
   independent per-task RNG streams; local cross-platform PSOCK execution.
-- Random, systematic and differential measurement error; explicit multi-latent
+- Random and systematic measurement error plus user-supplied additive differential shifts; explicit multi-latent
   omitted-variable outcome DGP; selection/missingness; onset shifts and status flips.
 - Ordered joint biases; specified covariance noise for temporal/spatial/relational
   dependence; network spillover scenarios.
 - igraph edge deletion/addition, node deletion, weight error and degree-preserving
-  rewiring; score-weighted deletion; complete statistic recomputation callbacks.
+  rewiring; score-weighted deletion; a thin statistic-callback wrapper. Downstream statistic recomputation and
+  model refitting are the user's responsibility.
 - Scenario summaries, Monte Carlo error, curve/heatmap plots and discrete tipping
   points along each slice of a joint grid. Saved configuration/streams/session.
 - MIT licensing, documentation, regression tests and cross-platform CI.

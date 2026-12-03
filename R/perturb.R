@@ -15,17 +15,26 @@
 #' @param column Numeric column to perturb.
 #' @param sd Nonnegative noise standard deviation in original units.
 #' @param shift Scalar or row-specific systematic shift.
-#' @param differential Scalar or row-specific additional shift (for example group * delta).
-#' @param noise Optional function(n) returning standardized structured errors.
+#' @param differential Scalar or row-specific user-supplied additive shift
+#'   (for example group * delta); this is not a general differential-error model.
+#' @param noise Optional function(n) returning exactly n finite numeric standardized
+#'   errors, where n is the number of nonmissing column values.
+#'   Missing values are left unchanged; row-specific shifts use the full row count.
 #' @return A data frame with the perturbed column. No latent truth is inferred.
 #' @export
 measurement_error <- function(data, column, sd = 0, shift = 0, differential = 0,
                               noise = stats::rnorm) {
-  x <- .column(data, column); n <- length(x)
+  if (!is.data.frame(data) || length(column) != 1L || !column %in% names(data) ||
+      !is.numeric(data[[column]]) || any(!is.na(data[[column]]) & !is.finite(data[[column]])))
+    stop("Expected a numeric column with finite or missing values: ", column)
+  x <- data[[column]]; n <- length(x); observed <- !is.na(x)
   .scalar(sd, "sd", 0)
-  e <- .vector(noise(n), n, "noise")
-  data[[column]] <- x + .vector(shift, n, "shift") +
-    .vector(differential, n, "differential") + sd * e
+  e <- noise(sum(observed))
+  if (!is.numeric(e) || length(e) != sum(observed) || any(!is.finite(e)))
+    stop("noise must return a finite numeric vector of length n (nonmissing values).")
+  offset <- .vector(shift, n, "shift") + .vector(differential, n, "differential")
+  x[observed] <- x[observed] + offset[observed] + sd * e
+  data[[column]] <- x
   data
 }
 

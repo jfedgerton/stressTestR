@@ -10,11 +10,12 @@ network_spillover(
   exposure,
   outcome,
   strength,
-  mode = c("out", "in", "all")
+  mode = c("out", "in", "all"),
+  id = NULL
 )
 }
 \arguments{
-\item{data}{Data frame in the same order as graph vertices.}
+\item{data}{Data frame; rows are matched by id when vertices are named.}
 
 \item{graph}{Simple igraph network.}
 
@@ -23,10 +24,14 @@ network_spillover(
 \item{strength}{Spillover effect per unit of mean neighbor exposure.}
 
 \item{mode}{Neighbor direction: out, in or all.}
+
+\item{id}{Data column containing unique vertex identifiers. Required when graph
+vertices are named; the sets must match exactly. Unnamed graphs use row order
+and require id = NULL.}
 }
 \value{
 Data with outcome shifted by strength times mean neighbor exposure.
-  Isolates receive zero spillover. Vertex alignment is the caller's responsibility.
+  Isolates receive zero spillover. Data row order is preserved.
 }
 \description{
 Add assumed network interference to an outcome

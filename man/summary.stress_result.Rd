@@ -17,7 +17,9 @@
 }
 \value{
 Data frame of per-scenario estimates, simulation quantiles (not confidence
-  intervals), sign retention, significance fraction and Monte Carlo standard errors.
+  intervals), sign retention, significance fraction, significant_same_sign
+  (p < alpha with the baseline direction), and Monte Carlo standard errors.
+  A baseline at null makes directional summaries NA with a warning.
   Failed tasks are counted; proportions condition on successful nonmissing results.
 }
 \description{

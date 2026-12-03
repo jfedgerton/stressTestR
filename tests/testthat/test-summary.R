@@ -17,7 +17,8 @@ test_that("p values and missing outcomes use explicit denominators", {
     function(d) c(estimate = d, p.value = if (d == 0) NA_real_ else .1),
     function(d, p) d - p$bias, replications = 2)
   expect_equal(summary(s)$n_p, c(2L, 0L, 2L))
-  expect_equal(tipping_points(s, "bias", "significance")$tipping_value, 0)
+  expect_warning(t <- tipping_points(s, "bias", "significance"), "baseline.*not significant")
+  expect_equal(t$tipping_value, 0)
 })
 
 test_that("plots render curves and surfaces and reject collapsed dimensions", {

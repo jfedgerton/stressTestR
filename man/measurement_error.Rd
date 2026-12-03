@@ -22,9 +22,12 @@ measurement_error(
 
 \item{shift}{Scalar or row-specific systematic shift.}
 
-\item{differential}{Scalar or row-specific additional shift (for example group * delta).}
+\item{differential}{Scalar or row-specific user-supplied additive shift
+(for example group * delta); this is not a general differential-error model.}
 
-\item{noise}{Optional function(n) returning standardized structured errors.}
+\item{noise}{Optional function(n) returning exactly n finite numeric standardized
+errors, where n is the number of nonmissing column values.
+Missing values are left unchanged; row-specific shifts use the full row count.}
 }
 \value{
 A data frame with the perturbed column. No latent truth is inferred.

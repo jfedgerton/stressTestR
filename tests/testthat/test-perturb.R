@@ -8,7 +8,7 @@ test_that("measurement errors have exact deterministic limits and expected varia
   expect_lt(abs(mean(e)), .05)
   expect_lt(abs(sd(e) - 2), .05)
   expect_error(measurement_error(d, "x", sd = -1), "valid range")
-  expect_error(measurement_error(d, "missing"), "finite numeric")
+  expect_error(measurement_error(d, "missing"), "numeric column")
 })
 
 test_that("omitted confounding follows its stated linear DGP", {

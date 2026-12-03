@@ -7,11 +7,11 @@
 tipping_points(
   x,
   parameter,
-  criterion = c("sign", "significance", "change"),
+  criterion = c("sign", "significance", "significance_same_sign", "change"),
   probability = 0.5,
   null = 0,
   alpha = 0.05,
-  change = 0,
+  change,
   min_success = 1L
 )
 }
@@ -20,7 +20,8 @@ tipping_points(
 
 \item{parameter}{Numeric grid parameter to order from lowest to highest.}
 
-\item{criterion}{sign, significance, or change.}
+\item{criterion}{sign, significance, significance_same_sign, or change.
+significance_same_sign counts loss of significance or loss of baseline direction.}
 
 \item{probability}{Required fraction of successful simulations meeting criterion.}
 
@@ -28,13 +29,16 @@ tipping_points(
 
 \item{alpha}{Threshold for significance loss (p >= alpha).}
 
-\item{change}{Absolute change from baseline required for criterion='change'.}
+\item{change}{Required strictly positive absolute change for criterion='change'.}
 
 \item{min_success}{Minimum successful tasks with required fields.}
 }
 \value{
 Per-slice first tested tipping value (NA if none), probability, sample
-  size and scenario id. A grid minimum need not be a global minimum bias.
+  size, scenario id, and sustained (whether all larger tested values also meet
+  the criterion). sustained is NA without a crossing or when later values have
+  insufficient results, unless a known reversion makes it FALSE.
+  A grid minimum need not be a global minimum bias.
 }
 \description{
 Reports the first tested parameter value meeting a reversal, significance-loss

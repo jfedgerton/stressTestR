@@ -10,7 +10,8 @@ network_perturb(
   rate = 0,
   scores = NULL,
   sd = 0,
-  shift = 0
+  shift = 0,
+  new_weight = NULL
 )
 }
 \arguments{
@@ -27,6 +28,10 @@ Use degree, community membership or time attributes to define structured errors.
 \item{sd}{Standard deviation of additive weight error.}
 
 \item{shift}{Systematic weight shift.}
+
+\item{new_weight}{Required for add_edges on a graph with a weight attribute.
+A finite numeric scalar or function(k) returning exactly k finite weights.
+Existing weights are retained; no weight-carrying rule is applied to rewire.}
 }
 \value{
 Perturbed graph. add_edges samples absent dyads, not a fraction of existing edges.
@@ -35,5 +40,6 @@ Perturbed graph. add_edges samples absent dyads, not a fraction of existing edge
 \description{
 Statistics must be recomputed after this callback, using [network_estimator()]
 or a custom estimator. Attributes and vertex names are retained where possible;
-newly added edges have missing values for existing edge attributes.
+rewired edges can have missing edge attributes, including weights. Newly added
+edges have missing non-weight attributes; weighted additions require new_weight.
 }

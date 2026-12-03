@@ -8,15 +8,15 @@ test_that("Cartesian grids validate names and retain empty baseline scenario", {
 
 test_that("seed streams reproduce and preserve caller RNG, including errors", {
   set.seed(42); before <- .Random.seed
-  run <- function(workers = 1) stress_test(1:10, parameter_grid(sd = c(0, 1)),
-    mean, function(d, p) d + rnorm(length(d), sd = p$sd), replications = 4,
+  run <- function(workers = 1) stress_test(1:10, parameter_grid(error_sd = c(0, 1)),
+    mean, function(d, p) d + rnorm(length(d), sd = p$error_sd), replications = 4,
     workers = workers)
   a <- run(); b <- run()
   expect_identical(.Random.seed, before)
   cols <- setdiff(names(a$results), ".elapsed")
   expect_identical(a$results[cols], b$results[cols])
   expect_identical(a$config$seed, 123L)
-  expect_equal(a$results$estimate[a$results$sd == 0], rep(5.5, 4))
+  expect_equal(a$results$estimate[a$results$error_sd == 0], rep(5.5, 4))
   # Actual PSOCK workers: validates serialization and task-specific streams.
   p <- run(2)
   expect_identical(a$results[cols], p$results[cols])
